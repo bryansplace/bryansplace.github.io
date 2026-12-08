@@ -9,7 +9,7 @@ For over three years now, I have run my homelab server(s) on old phones (two Xia
 
 **Finished Repositories**  
 
-- **[Setting up PostmarketOS](/postmarketos/)** — full install walkthrough, start to home assistant
+- **[Setting up PostmarketOS](https://github.com/bryansplace/ReuseOldSmartphone)** — full install walkthrough, start to home assistant
 - **[Reduce battery voltage](https://github.com/bryansplace/PostmarketOS-limit-battery-voltage/blob/main/README.md)**
 
 **Blog**
