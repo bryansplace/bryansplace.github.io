@@ -3,7 +3,7 @@ title: ${title}$
 date: 2026-09-30
 filename: ${filename}$
 layout: post
-published: trur
+published: true
 # tags:
 ---
 
