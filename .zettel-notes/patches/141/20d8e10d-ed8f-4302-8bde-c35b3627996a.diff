@@ -1,0 +1,8 @@
+--- old
++++ new
+@@ -8,1 +8,1 @@
+-## Network share
++## Network shares
+@@ -14,1 +14,1 @@
+-I won't detail how here since , given the start point, the configuration can be found by an internet search.
++I won't detail how to do that here since , given the start point, the configuration can be found by an internet search.
