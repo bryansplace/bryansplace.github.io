@@ -17,4 +17,30 @@ Just one word of warning, when the phone restarts, the network file shares will 
 
  So it mounts what it knew before and the file system is not uptodate. This gets  confusing. 
  
+ 'Claude' advised me to put a local.d script to check the mounts are available.
  
+ To give an idea, below is the file, but you'll need to adjust for whatwver you have....
+ 
+ ````
+ #!/bin/sh
+need=0
+mountpoint -q /mnt/nas || need=1
+mountpoint -q /mnt/freebox || need=1
+[ "$need" = 1 ] || exit 0
+
+for i in $(seq 1 90); do
+  ping -c1 -W1 192.168.1.80 >/dev/null 2>&1 &&
+  ping -c1 -W1 192.168.1.254 >/dev/null 2>&1 && break
+  sleep 2
+done
+
+mount -a
+
+for c in $(docker ps -q); do
+  docker inspect -f '{{range .Mounts}}{{.Source}} {{end}}' "$c" |
+    grep -qE '/mnt/(nas|freebox)' && docker restart "$c"
+done
+ 
+ 
+ 
+ ```
