@@ -1,0 +1,45 @@
+--- old
++++ new
+@@ -2,1 +2,1 @@
+-title: Tailscale
++title: PMOS Network share
+@@ -4,1 +4,1 @@
+-published: true
++published: false
+@@ -8,1 +8,1 @@
+-## Tailscale
++## Network share
+@@ -10,1 +10,1 @@
+-I run Tailscale on my devices, including those with PostmarketOS.
++For those thinking of running an old phone as a server, in this post I'd like to confirm that you can connect to network (e.g. NAS  ) shares.
+@@ -12,2 +12,1 @@
+-Tailscale is one of the fewthings I do not put in a docker container.... I'm not sure it would even be possible....
+-  [installation](https://tailscale.com/docs/install/start) is straightforward but there are no alpine linux specific instructions.
++Configuration is done in file /
+@@ -15,26 +14,0 @@
+-Alpine Linux has a tailscale package.
+-
+-Installation steps:
+-
+-1) Install Tailscale on Alpine Linux
+-```bash
+-doas apk add tailscale
+-```
+-
+-2) Use OpenRC to enable and start the service
+-```bash
+-doas rc-update add tailscale
+-doas rc-service tailscale start
+-```
+-
+-3) Connect your machine to your Tailscale network
+-```bash
+-tailscale up
+-```
+-Authenticate using the provided internet address
+-You’re connected! You can find your Tailscale IPv4 address by running:
+-```bash
+-tailscale ip -4
+-```
+-
+-
