@@ -1,0 +1,7 @@
+--- old
++++ new
+@@ -6,2 +6,2 @@
+-published: false
+-#tags:
++published: trur
++# tags:
