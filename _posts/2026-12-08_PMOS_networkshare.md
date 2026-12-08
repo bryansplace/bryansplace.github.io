@@ -1,7 +1,7 @@
 ---
 title: PMOS Network share
 date: 2026-04-11
-published: false
+published: true
 layout: post
 ---
 
@@ -19,7 +19,7 @@ Just one word of warning, when the phone restarts, the network file shares will 
  
  'Claude' advised me to put a local.d script to check the mounts are available.
  
- To give an idea, below is the file, but you'll need to adjust for whatwver you have....
+ To give an idea, below is the file, but you'll need to adjust for whatever you have....
  
  ````
  #!/bin/sh
