@@ -1,11 +1,9 @@
 ---
 title: About me
 date: 2026-12-09
-filename: ${filename}$
 layout: page
 ---
 
-## About me
 
 Retired now for quite some time. 
 
