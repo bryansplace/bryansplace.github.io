@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Axis, Three Components: Describing Ball Rotation</title>
+<style>
+:root{--bg:#ffffff;--text-primary:#1f1f1e;--text-secondary:#5f5e5a;--text-muted:#79776f;--border-strong:rgba(0,0,0,0.35)}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1a19;--text-primary:#f1efe8;--text-secondary:#b4b2a9;--text-muted:#8f8d85;--border-strong:rgba(255,255,255,0.35)}}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text-primary);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 16px}
+h2{font-size:1.2rem;margin:32px 0 8px}
+p{margin:0 0 14px}
+ul{padding-left:20px;margin:0 0 14px}
+li{margin-bottom:6px}
+button{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--border-strong);border-radius:8px;background:transparent;color:var(--text-primary);cursor:pointer}
+button:hover{background:rgba(127,127,127,0.15)}
+#widget{margin:24px 0}
+canvas{width:100%;height:340px;display:block;touch-action:none;cursor:grab}
+@media (min-width:640px){canvas{height:430px}}
+.r{display:flex;align-items:center;gap:8px;margin:2px 0}
+.l{width:60px;font-size:14px;color:var(--text-secondary)}
+.o{width:96px;text-align:right;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.r input{flex:1;min-width:0}
+.g{font-size:14px;color:var(--text-secondary);margin:12px 0 2px}
+.gh{display:flex;align-items:center;justify-content:space-between;margin:12px 0 2px}
+.small{font-size:12px;color:var(--text-muted)}
+</style>
+</head>
+<body>
+<main>
+
+<h1>One Axis, Three Components: Describing Ball Rotation</h1>
+
+<p>A ball is a three-dimensional object and can rotate about each of its axes. Numerical analyses usually describe this motion with three angular velocities, &omega;<sub>x</sub>, &omega;<sub>y</sub> and &omega;<sub>z</sub>, about the x, y and z axes.</p>
+
+<p>In fact, a rotating ball has only a single axis of rotation. The orientation of this axis is usually defined by two angles, <em>Rotation</em> and <em>Tilt</em>, and the spin rate (RPM) supplies the third quantity.</p>
+
+<p>The widget below demonstrates this. Adjusting the Tilt, Rotation and RPM shows the equivalent &omega;<sub>x</sub>, &omega;<sub>y</sub> and &omega;<sub>z</sub>. The component sliders can also be moved to see the resulting angles.</p>
+
+<p>The axis of rotation meets the ball surface at the PAP (Positive Axis Point). The orange circle is the initial oil ring: the path traced by the contact point over one revolution, assuming zero friction.</p>
+
+<div id="widget">
+<div style="display:flex;gap:8px;margin:0 0 8px;">
+<button id="v0" style="flex:1;">Behind</button>
+<button id="v1" style="flex:1;">Above</button>
+<button id="v2" style="flex:1;">3D</button>
+</div>
+<canvas id="cv"></canvas>
+<div class="small" style="margin-top:4px;">Drag the ball to rotate the view. Green arrows: surface velocity. Orange circle: initial oil ring. Orange arrow: contact-point velocity. Purple dot: PAP. Black ring: contact point.</div>
+<div id="note" class="small" style="min-height:16px;margin:4px 0 0;"></div>
+<div class="gh"><span style="font-size:14px;color:var(--text-secondary);">Combined axis</span><button id="rs">Reset</button></div>
+<div class="r"><span class="l">&Omega;</span><input type="range" id="om" min="0" max="435" step="5"><span class="o" id="om_o"></span></div>
+<div class="r"><span class="l">Tilt</span><input type="range" id="tl" min="-90" max="90" step="5"><span class="o" id="tl_o"></span></div>
+<div class="r"><span class="l">Rotation</span><input type="range" id="rt" min="-90" max="90" step="5"><span class="o" id="rt_o"></span></div>
+<div class="g">Spin about each axis</div>
+<div class="r"><span class="l">&omega;x</span><input type="range" id="wx" min="-250" max="-0.1" step="0.1"><span class="o" id="wx_o"></span></div>
+<div class="r"><span class="l">&omega;y</span><input type="range" id="wy" min="-250" max="250" step="0.1"><span class="o" id="wy_o"></span></div>
+<div class="r"><span class="l">&omega;z</span><input type="range" id="wz" min="-250" max="250" step="0.1"><span class="o" id="wz_o"></span></div>
+<div id="elev" class="small" style="margin-top:6px;"></div>
+</div>
+
+<h2>Conventions</h2>
+<ul>
+<li>Coordinates are right-handed: x across the lane, y down the lane, z up.</li>
+<li>Forward roll corresponds to negative &omega;<sub>x</sub>, so &omega;<sub>x</sub> is always negative in the widget. &Omega; is shown as positive RPM.</li>
+<li>Tilt is the angle of the axis from the x axis seen from behind the ball (x&ndash;z plane). 0&deg; is horizontal and 90&deg; is vertical.</li>
+<li>Rotation is the angle of the axis from the x axis seen from above (x&ndash;y plane). 0&deg; is parallel to x (straight roll) and 90&deg; is parallel to y.</li>
+<li>At 90&deg; the axis is held at 89.9&deg; so that &omega;<sub>x</sub> stays small but nonzero.</li>
+</ul>
+
+</main>
+
+<script>
+var $=function(i){return document.getElementById(i);};
+var cv=$('cv'),ctx=cv.getContext('2d'),W,H,dpr=window.devicePixelRatio||1,D=Math.PI/180;
+var az=0.6,el=0.35,st={wx:-100,wy:-100,wz:-60},MAXC=250;
+var pts=[],N=150,ga=Math.PI*(3-Math.sqrt(5));
+for(var i=0;i<N;i++){var z=1-2*(i+0.5)/N,r=Math.sqrt(1-z*z),th=ga*i;pts.push([r*Math.cos(th),r*Math.sin(th),z]);}
+function css(n,f){var v=getComputedStyle(document.documentElement).getPropertyValue(n).trim();return v||f;}
+function fmt(x,n){var s=x.toFixed(n);return(s.charAt(0)==='-'&&parseFloat(s)===0)?s.slice(1):s;}
+function proj(p){var ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);var x1=p[0]*ca-p[1]*sa,y1=p[0]*sa+p[1]*ca,z1=p[2];var y2=y1*ce-z1*se,z2=y1*se+z1*ce;var S=Math.min(W,H)*0.25;return[W/2+S*x1,H/2-S*z2,y2];}
+function P(x,y,z){return proj([x,y,z]);}
+function line(a,b,c,w,d){ctx.beginPath();ctx.setLineDash(d||[]);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([]);}
+function arrow(a,b,c,w,hs){line(a,b,c,w);var dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);if(L<3)return;var ux=dx/L,uy=dy/L,h=Math.min(hs,L*0.5);ctx.beginPath();ctx.moveTo(b[0],b[1]);ctx.lineTo(b[0]-h*ux+h*0.45*uy,b[1]-h*uy-h*0.45*ux);ctx.lineTo(b[0]-h*ux-h*0.45*uy,b[1]-h*uy+h*0.45*ux);ctx.closePath();ctx.fillStyle=c;ctx.fill();}
+function txt(s,q,c,dx,dy){ctx.fillStyle=c;ctx.font='12px sans-serif';ctx.fillText(s,q[0]+(dx||0),q[1]+(dy||0));}
+function draw(){
+if(!W)return;ctx.clearRect(0,0,W,H);
+var wx=st.wx,wy=st.wy,wz=st.wz,mag=Math.hypot(wx,wy,wz),wv=[wx/MAXC,wy/MAXC,wz/MAXC];
+var grid=css('--border-strong','rgba(128,128,128,0.4)'),tx=css('--text-primary','#222'),ts=css('--text-secondary','#666');
+var S=Math.min(W,H)*0.25,OR='#D85A30',PU='#7F77DD';
+ctx.beginPath();[[-1.5,-1.7],[1.5,-1.7],[1.5,1.7],[-1.5,1.7]].forEach(function(c,i){var q=P(c[0],c[1],-1);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();ctx.strokeStyle=grid;ctx.lineWidth=0.8;ctx.stroke();
+line(P(0,-1.7,-1),P(0,1.7,-1),grid,0.8,[4,4]);
+arrow(P(0,1.15,-1),P(0,1.7,-1),ts,1.5,7);txt('lane',P(0.12,1.7,-1),ts,2,4);
+ctx.beginPath();ctx.arc(W/2,H/2,S,0,Math.PI*2);ctx.strokeStyle=grid;ctx.lineWidth=1;ctx.stroke();
+for(var k=-2;k<=2;k++){var zz=k*0.33,rr=Math.sqrt(1-zz*zz);ctx.beginPath();for(var j=0;j<=48;j++){var t=j/48*Math.PI*2,q=P(rr*Math.cos(t),rr*Math.sin(t),zz);j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);}ctx.strokeStyle=grid;ctx.globalAlpha=0.3;ctx.lineWidth=0.5;ctx.stroke();ctx.globalAlpha=1;}
+var items=[];
+for(var i=0;i<pts.length;i++){var p=pts[i],v=[wv[1]*p[2]-wv[2]*p[1],wv[2]*p[0]-wv[0]*p[2],wv[0]*p[1]-wv[1]*p[0]];items.push({a:proj(p),h:proj([p[0]+0.3*v[0],p[1]+0.3*v[1],p[2]+0.3*v[2]]),sp:Math.hypot(v[0],v[1],v[2])});}
+items.sort(function(x,y){return y.a[2]-x.a[2];});
+for(var i=0;i<items.length;i++){var it=items[i],fr=it.a[2]<0;ctx.globalAlpha=fr?0.9:0.2;if(it.sp<0.01){ctx.beginPath();ctx.arc(it.a[0],it.a[1],2,0,Math.PI*2);ctx.fillStyle=tx;ctx.fill();}else{arrow(it.a,it.h,fr?'#1D9E75':'#5DCAA5',fr?1.5:1.1,6);}ctx.globalAlpha=1;}
+var c=[0,0,-1];
+if(mag>0.05){
+var a=[wx/mag,wy/mag,wz/mag],ac=a[0]*c[0]+a[1]*c[1]+a[2]*c[2];
+var axc=[a[1]*c[2]-a[2]*c[1],a[2]*c[0]-a[0]*c[2],a[0]*c[1]-a[1]*c[0]];
+var prev=null,M=120;
+for(var i=0;i<=M;i++){var th=2*Math.PI*i/M,cs=Math.cos(th),sn=Math.sin(th);
+var pp=[c[0]*cs+axc[0]*sn+a[0]*ac*(1-cs),c[1]*cs+axc[1]*sn+a[1]*ac*(1-cs),c[2]*cs+axc[2]*sn+a[2]*ac*(1-cs)];
+var q=proj(pp);if(prev){ctx.globalAlpha=((q[2]+prev[2])/2<0)?1:0.25;line(prev,q,OR,2.5);}prev=q;}
+ctx.globalAlpha=1;
+var cv0=[wv[1]*c[2]-wv[2]*c[1],wv[2]*c[0]-wv[0]*c[2],wv[0]*c[1]-wv[1]*c[0]];
+if(Math.hypot(cv0[0],cv0[1],cv0[2])>0.02)arrow(P(c[0],c[1],c[2]),proj([c[0]+0.3*cv0[0],c[1]+0.3*cv0[1],c[2]+0.3*cv0[2]]),OR,2.5,8);
+var pq=proj(a);ctx.globalAlpha=pq[2]<0?1:0.35;ctx.beginPath();ctx.arc(pq[0],pq[1],5.5,0,Math.PI*2);ctx.fillStyle=PU;ctx.fill();txt('PAP',pq,ts,8,-7);ctx.globalAlpha=1;
+}
+var c0=P(c[0],c[1],c[2]);ctx.beginPath();ctx.arc(c0[0],c0[1],4.5,0,Math.PI*2);ctx.strokeStyle=tx;ctx.lineWidth=1.5;ctx.stroke();
+}
+function setO(id,s){$(id+'_o').textContent=s;}
+function apply(src){
+var msg='',mag,tl,rt,wx,wy,wz;
+if(src==='A'){
+wx=Math.min(+$('wx').value,-0.1);wy=+$('wy').value;wz=+$('wz').value;
+if(wx>-0.1001)msg='\u03c9x is held at 0.1 RPM minimum so tilt and rotation stay defined.';
+mag=Math.hypot(wx,wy,wz);tl=Math.atan2(-wz,-wx)/D;rt=Math.atan2(-wy,-wx)/D;
+$('om').value=mag;$('tl').value=tl;$('rt').value=rt;
+}else{
+var O=+$('om').value;tl=+$('tl').value;rt=+$('rt').value;
+var t=Math.max(-89.9,Math.min(89.9,tl))*D,r=Math.max(-89.9,Math.min(89.9,rt))*D;
+var ux=1,uy=Math.tan(r),uz=Math.tan(t),n=Math.hypot(ux,uy,uz);ux/=n;uy/=n;uz/=n;
+var cap=MAXC/Math.max(Math.abs(ux),Math.abs(uy),Math.abs(uz));
+if(O>cap){O=cap;$('om').value=O;msg='\u03a9 is limited so no component exceeds '+MAXC+' RPM.';}
+else if(Math.abs(tl)>=89.95||Math.abs(rt)>=89.95)msg='At 90\u00b0 the axis is held at 89.9\u00b0 so \u03c9x stays small but nonzero.';
+wx=-O*ux;wy=-O*uy;wz=-O*uz;mag=O;
+$('wx').value=wx;$('wy').value=wy;$('wz').value=wz;
+}
+st={wx:wx,wy:wy,wz:wz};
+setO('wx',fmt(wx,1)+' RPM');setO('wy',fmt(wy,1)+' RPM');setO('wz',fmt(wz,1)+' RPM');
+setO('om',fmt(mag,1)+' RPM');setO('tl',fmt(tl,1)+'\u00b0');setO('rt',fmt(rt,1)+'\u00b0');
+$('elev').textContent=mag>0.05?'True elevation of the axis above the floor: '+fmt(Math.asin(Math.max(-1,Math.min(1,-wz/mag)))/D,1)+'\u00b0. Tilt is the apparent angle seen from behind.':'';
+$('note').textContent=msg;
+draw();
+}
+['wx','wy','wz'].forEach(function(i){$(i).addEventListener('input',function(){apply('A');});});
+['om','tl','rt'].forEach(function(i){$(i).addEventListener('input',function(){apply('B');});});
+function reset(){$('om').value=160;$('tl').value=30;$('rt').value=45;apply('B');}
+$('rs').onclick=reset;
+$('v0').onclick=function(){az=0;el=0;draw();};
+$('v1').onclick=function(){az=0;el=1.5707;draw();};
+$('v2').onclick=function(){az=0.6;el=0.35;draw();};
+var drag=false,lx=0,ly=0;
+cv.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';});
+cv.addEventListener('pointermove',function(e){if(!drag)return;az+=(e.clientX-lx)*0.01;el+=(e.clientY-ly)*0.01;el=Math.max(-1.5707,Math.min(1.5707,el));lx=e.clientX;ly=e.clientY;draw();});
+cv.addEventListener('pointerup',function(){drag=false;cv.style.cursor='grab';});
+cv.addEventListener('pointercancel',function(){drag=false;});
+function resize(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw();}
+window.addEventListener('resize',resize);
+resize();reset();
+</script>
+</body>
+</html>
