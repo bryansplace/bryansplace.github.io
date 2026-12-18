@@ -69,7 +69,6 @@ The sphere is a three-dimensional body whose centre moves in the horizontal plan
 - $u_x = v_x − R ω_y$
 - $u_y = v_y + R ω_x$
 
-For ω_y alone (spin about y) this reduces to the cylinder result u = v − Rω.
 
 **Torque from friction.** Friction components Fₓ and F_y act at the contact point, a distance R below the centre, so
 
