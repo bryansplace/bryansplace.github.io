@@ -1,0 +1,5 @@
+--- old
++++ new
+@@ -81,1 +81,1 @@
+-**Friction direction.** For the block and cylinder, the direction was fixed by the assumption u₀ > 0. For the sphere, the direction is not assumed. Friction opposes the slip velocity, with components proportional to $uₓ/|u|$ and $u_y/|u| $ where |u| = √(uₓ² + u_y²). That the direction stays constant during sliding is derived from the equations in 3c.
++**Friction direction.** For the block and cylinder, the direction was fixed by the assumption u₀ > 0. For the sphere, the direction is not assumed. Friction opposes the slip velocity, with components proportional to $uₓ/|u|$ and $u_y/|u| $ where $|u| = √(uₓ² + u_y ²)$. That the direction stays constant during sliding is derived from the equations in 3c.
