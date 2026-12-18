@@ -1,0 +1,5 @@
+--- old
++++ new
+@@ -86,1 +86,1 @@
+-The initial slip components u_x₀, u_y₀ and the initial slip speed U₀ = |u₀| are declared as symbols of their own, so that the final formulas stay compact. They are tied to the initial conditions by the kinematic relations above, printed here as the defining relations. Substituting these relations at the end gives the results in terms of v_x₀, v_y₀, ω_x₀, ω_y₀ only.
++To keep the formulas compact, the initial slip components $u_x₀, u_y₀$ and the initial slip speed $U₀ = |u₀|$ are declared as symbols. They are tied to the initial conditions by the kinematic relations above, printed here as the defining relations. Substituting these relations at the end gives the results in terms of $v_x₀, v_y₀, ω_x₀, ω_y₀ only.
