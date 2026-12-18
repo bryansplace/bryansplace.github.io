@@ -70,12 +70,12 @@ The sphere is a three-dimensional body whose centre moves in the horizontal plan
 - $u_y = v_y + R ω_x$
 
 
-**Torque from friction.** Friction components Fₓ and F_y act at the contact point, a distance R below the centre, so
+**Torque from friction.** Friction components $F_x$ and $F_y$ act at the contact point, a distance R below the centre, so
 
 - torque about $ x: τ_x = R F_y$
 - torque about $y: τ_y = −R F_x$
 
-The cylinder has the second relation, $τ = −R F$. For $ω_z$, the friction force acts along a line through the vertical axis, so there is no torque about z and ω_z stays constant. It appears in the setup and drops out of the result.
+The cylinder has the second relation, $τ = −R F$. For $ω_z$, the friction force acts along a line through the vertical axis, so there is no torque about z and $ω_z$ stays constant. It appears in the setup and drops out of the result.
 
 **Friction direction.** For the block and cylinder, the direction was fixed by the assumption u₀ > 0. For the sphere, the direction is not assumed. Friction opposes the slip velocity, with components proportional to $uₓ/|u|$ and $u_y/|u| $ where $|u| = √(uₓ² + u_y ²)$. That the direction stays constant during sliding is derived from the equations in 3c.
 

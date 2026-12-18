@@ -1,0 +1,8 @@
+--- old
++++ new
+@@ -73,1 +73,1 @@
+-**Torque from friction.** Friction components Fₓ and F_y act at the contact point, a distance R below the centre, so
++**Torque from friction.** Friction components $F_x$ and $F_y$ act at the contact point, a distance R below the centre, so
+@@ -78,1 +78,1 @@
+-The cylinder has the second relation, $τ = −R F$. For $ω_z$, the friction force acts along a line through the vertical axis, so there is no torque about z and ω_z stays constant. It appears in the setup and drops out of the result.
++The cylinder has the second relation, $τ = −R F$. For $ω_z$, the friction force acts along a line through the vertical axis, so there is no torque about z and $ω_z$ stays constant. It appears in the setup and drops out of the result.
