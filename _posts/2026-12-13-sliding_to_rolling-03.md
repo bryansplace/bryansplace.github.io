@@ -78,7 +78,7 @@ For ω_y alone (spin about y) this reduces to the cylinder result u = v − Rω.
 
 The cylinder has the second relation, τ = −R F. For ω_z, the friction force acts along a line through the vertical axis, so there is no torque about z and ω_z stays constant. It appears in the setup and drops out of the result.
 
-**Friction direction.** For the block and cylinder, the direction was fixed by the assumption u₀ > 0. For the sphere, the direction is not assumed. Friction opposes the slip velocity, with components proportional to uₓ/|u| and u_y/|u| where |u| = √(uₓ² + u_y²). That the direction stays constant during sliding is derived from the equations in 3c.
+**Friction direction.** For the block and cylinder, the direction was fixed by the assumption u₀ > 0. For the sphere, the direction is not assumed. Friction opposes the slip velocity, with components proportional to $uₓ/|u|$ and $u_y/|u| $ where |u| = √(uₓ² + u_y²). That the direction stays constant during sliding is derived from the equations in 3c.
 
 ## 3a. Symbols and initial slip
 
