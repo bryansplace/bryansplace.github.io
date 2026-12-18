@@ -73,8 +73,8 @@ For ω_y alone (spin about y) this reduces to the cylinder result u = v − Rω.
 
 **Torque from friction.** Friction components Fₓ and F_y act at the contact point, a distance R below the centre, so
 
-- torque about x: τₓ = R F_y
-- torque about y: τ_y = −R Fₓ
+- torque about x: τ_x = R F_y
+- torque about y: τ_y = −R F_x
 
 The cylinder has the second relation, τ = −R F. For ω_z, the friction force acts along a line through the vertical axis, so there is no torque about z and ω_z stays constant. It appears in the setup and drops out of the result.
 

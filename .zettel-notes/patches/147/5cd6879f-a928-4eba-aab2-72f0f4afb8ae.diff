@@ -1,0 +1,7 @@
+--- old
++++ new
+@@ -76,2 +76,2 @@
+-- torque about x: τₓ = R F_y
+-- torque about y: τ_y = −R Fₓ
++- torque about x: τ_x = R F_y
++- torque about y: τ_y = −R F_x
