@@ -1,0 +1,10 @@
+--- old
++++ new
+@@ -76,2 +76,2 @@
+-- torque about x: τ_x = R F_y
+-- torque about y: τ_y = −R F_x
++- torque about $ x: τ_x = R F_y$
++- torque about $y: τ_y = −R F_x$
+@@ -79,1 +79,1 @@
+-The cylinder has the second relation, τ = −R F. For ω_z, the friction force acts along a line through the vertical axis, so there is no torque about z and ω_z stays constant. It appears in the setup and drops out of the result.
++The cylinder has the second relation, $τ = −R F$. For $ω_z$, the friction force acts along a line through the vertical axis, so there is no torque about z and ω_z stays constant. It appears in the setup and drops out of the result.
