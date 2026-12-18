@@ -60,9 +60,9 @@ R, k = sp.symbols('R k', positive=True)              # radius, radius of gyratio
 
 The sphere is a three-dimensional body whose centre moves in the horizontal plane. The state is:
 
-- centre velocity components vₓ, v_y,
-- spin components ωₓ, ω_y, ω_z,
-- centre position x, y.
+- centre velocity components $v_x, v_y$,
+- spin components $ω_x, ω_y, ω_z$,
+- centre position $x, y$.
 
 **Slip velocity of the contact point.** The contact point lies a distance R below the centre. Its velocity is the centre velocity plus the velocity due to spin, written in components:
 
