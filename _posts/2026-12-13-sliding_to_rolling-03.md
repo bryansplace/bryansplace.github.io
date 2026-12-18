@@ -84,7 +84,7 @@ The cylinder has the second relation, τ = −R F. For ω_z, the friction force 
 
 All five initial velocity and spin components are free symbols, together with the initial position (x₀, y₀).
 
-The initial slip components uₓ₀, u_y₀ and the initial slip speed U₀ = |u₀| are declared as symbols of their own, so that the final formulas stay compact. They are tied to the initial conditions by the kinematic relations above, printed here as the defining relations. Substituting these relations at the end gives the results in terms of vₓ₀, v_y₀, ωₓ₀, ω_y₀ only.
+The initial slip components u_x₀, u_y₀ and the initial slip speed U₀ = |u₀| are declared as symbols of their own, so that the final formulas stay compact. They are tied to the initial conditions by the kinematic relations above, printed here as the defining relations. Substituting these relations at the end gives the results in terms of v_x₀, v_y₀, ω_x₀, ω_y₀ only.
 
 
 ```python
